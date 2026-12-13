@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Loader2, Sparkles, UserPlus } from "lucide-react";
+import { Loader2, UserPlus } from "lucide-react";
+import { LogoBadge, Wordmark } from "@/components/brand/Logo";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -45,16 +46,14 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="gradient-mesh flex min-h-dvh items-center justify-center bg-background px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm animate-fade-in">
         <Link href="/" className="mb-8 flex items-center justify-center gap-2.5">
-          <div className="ring-glow flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#4a3aa7] text-primary-foreground">
-            <Sparkles className="h-5 w-5" />
-          </div>
-          <span className="text-lg font-semibold tracking-tight text-gradient">QueryMind</span>
+          <LogoBadge size="md" />
+          <Wordmark className="text-base" />
         </Link>
 
-        <Card className="glass shadow-lg">
+        <Card className="shadow-lg">
           <CardHeader>
             <h1 className="text-lg font-semibold tracking-tight text-foreground">Create your account</h1>
             <p className="text-sm text-muted-foreground">Start asking questions about your sales data in seconds.</p>

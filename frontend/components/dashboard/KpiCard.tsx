@@ -12,7 +12,7 @@ interface KpiCardProps {
 
 export function KpiCard({ label, value, icon: Icon, accent = "var(--chart-1)" }: KpiCardProps) {
   return (
-    <Card className="card-hover glass gradient-mesh relative overflow-hidden">
+    <Card className="card-hover relative overflow-hidden">
       <div
         className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-[0.12] blur-2xl"
         style={{ background: accent }}

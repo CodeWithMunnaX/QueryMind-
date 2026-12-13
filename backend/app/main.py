@@ -8,11 +8,11 @@ from fastapi.responses import JSONResponse
 from app.api import auth, chat, dashboard, history, query, schema
 from app.config import get_settings
 from app.database.connection import check_connection
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+from app import observability
 
 settings = get_settings()
+observability.configure_logging(settings.app_env)
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="QueryMind API",
@@ -26,7 +26,10 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID"],
 )
+
+observability.install(app)
 
 app.include_router(auth.router)
 app.include_router(chat.router)

@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Circle } from "lucide-react";
+import { Wordmark } from "@/components/brand/Logo";
 
 import { api } from "@/lib/api";
 import { Badge } from "@/components/ui/badge";
@@ -20,7 +21,7 @@ export function Topbar() {
   return (
     <header className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-card/60 px-5 backdrop-blur-md">
       <div className="flex items-center gap-2 md:hidden">
-        <span className="text-sm font-semibold text-gradient">QueryMind</span>
+        <Wordmark />
       </div>
       <div className="hidden text-sm font-medium tracking-tight text-foreground/80 md:block">
         Chat with Your Data
@@ -30,7 +31,7 @@ export function Topbar() {
           <Circle
             className={cn(
               "h-2 w-2",
-              isOk ? "fill-[#0ca30c] text-[#0ca30c]" : data ? "fill-amber-500 text-amber-500 animate-pulse-soft" : "fill-muted-foreground text-muted-foreground animate-pulse-soft"
+              isOk ? "fill-[#0ca30c] text-[#0ca30c]" : data ? "fill-amber-500 text-amber-500" : "fill-muted-foreground text-muted-foreground"
             )}
           />
           {data ? (isOk ? "Connected" : "Degraded") : "Checking…"}

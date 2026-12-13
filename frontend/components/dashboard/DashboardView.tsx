@@ -58,8 +58,8 @@ export function DashboardView() {
     <div className="h-full overflow-y-auto scrollbar-thin">
       <div className="mx-auto max-w-7xl space-y-6 p-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-gradient">Dashboard</h1>
-          <p className="text-sm text-muted-foreground">Live metrics computed directly from PostgreSQL — nothing here is hardcoded.</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
+          <p className="text-sm text-muted-foreground">Computed from the sales table on every load.</p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">

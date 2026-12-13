@@ -21,7 +21,7 @@ export default function DatasetPage() {
       <div className="mx-auto max-w-3xl space-y-6 p-6">
         <div>
           <h1 className="text-lg font-semibold tracking-tight">Dataset</h1>
-          <p className="text-sm text-muted-foreground">The data QueryMind can query — schema retrieved live from PostgreSQL.</p>
+          <p className="text-sm text-muted-foreground">Tables and columns QueryMind can query, read live from PostgreSQL.</p>
         </div>
 
         {loadingDatasets ? (
