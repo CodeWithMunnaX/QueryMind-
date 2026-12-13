@@ -1,5 +1,5 @@
 # Render Blueprint: free API + free Postgres.
-# Render dashboard -> New -> Blueprint -> pick this repo. You'll be asked for OPENAI_API_KEY.
+# Render dashboard -> New -> Blueprint -> pick this repo. You'll be asked for an LLM key: GROQ_API_KEY (free) or OPENAI_API_KEY.
 # The frontend (Vercel) proxies /api/* to this service, so no CORS origin is needed.
 #
 # Free-tier notes: the web service sleeps after ~15 min idle (first request then takes
@@ -21,6 +21,8 @@ services:
           property: connectionString
       - key: JWT_SECRET_KEY
         generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
       - key: OPENAI_API_KEY
         sync: false
       - key: APP_ENV

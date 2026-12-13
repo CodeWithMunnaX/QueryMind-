@@ -21,12 +21,13 @@ class LLMError(Exception):
 class LLMService:
     def __init__(self) -> None:
         settings = get_settings()
-        if not settings.openai_api_key:
-            raise LLMError("OPENAI_API_KEY is not configured on the backend.")
+        if not settings.llm_api_key:
+            raise LLMError("No LLM key configured on the backend. Set GROQ_API_KEY or OPENAI_API_KEY.")
         self._llm = ChatOpenAI(
-            model=settings.openai_model,
+            model=settings.llm_model,
             temperature=settings.openai_temperature,
-            api_key=settings.openai_api_key,
+            api_key=settings.llm_api_key,
+            base_url=settings.llm_base_url,
             timeout=30,
             max_retries=2,
         )

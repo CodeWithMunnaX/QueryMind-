@@ -62,7 +62,7 @@ Open the app, click **Get started free**, register (any email + 8-char password)
 
 **Free hosting (Render + Vercel):**
 
-1. API + Postgres on Render: [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/CodeWithMunnaX/QueryMind-) (uses [`render.yaml`](render.yaml); enter your `OPENAI_API_KEY` when asked).
+1. API + Postgres on Render: [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/CodeWithMunnaX/QueryMind-) (uses [`render.yaml`](render.yaml); enter a free `GROQ_API_KEY` (or an `OPENAI_API_KEY`) when asked).
 2. Frontend on Vercel: import the repo, set **Root Directory** to `frontend`, and add the env var `API_PROXY_TARGET=https://<your-render-service>.onrender.com`. Vercel then proxies `/api/*` to Render, so there's no CORS to configure.
 
 Free-tier limits: the Render service sleeps after ~15 minutes idle (first request wakes it in about a minute) and a free Render Postgres expires after 30 days; use a free [Neon](https://neon.tech) database for `DATABASE_URL` if you want it to last.
@@ -73,7 +73,8 @@ Free-tier limits: the Render service sleeps after ~15 minutes idle (first reques
 
 | Variable | Description |
 |---|---|
-| `OPENAI_API_KEY` | Your OpenAI key. Never exposed to the frontend. |
+| `GROQ_API_KEY` | Free Groq key, default model `openai/gpt-oss-120b` (`GROQ_MODEL`). |
+| `OPENAI_API_KEY` | OpenAI key instead of Groq; wins if both are set. Keys never reach the frontend. |
 | `DATABASE_URL` | PostgreSQL connection string. |
 | `JWT_SECRET_KEY` | Signs auth tokens — generate with `python -c "import secrets; print(secrets.token_hex(32))"`. |
 | `CORS_ORIGINS` | Origins allowed to call the API (default `http://localhost:3000`). |
