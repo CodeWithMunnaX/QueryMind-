@@ -1,6 +1,6 @@
 # All runtime deps (psycopg2-binary, bcrypt, pandas) ship manylinux wheels,
 # so no compiler or apt packages are needed: smaller image, smaller attack surface.
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
