@@ -10,11 +10,12 @@ secretGenerator:
   - name: querymind-secrets
     envs: [secrets.env]
     options: { disableNameSuffixHash: true }
+# Base images are already renamed to ghcr.io/...; match those names here.
 images:
-  - name: querymind-backend
+  - name: ghcr.io/codewithmunnax/querymind-backend
     newName: querymind-backend
     newTag: dev
-  - name: querymind-frontend
+  - name: ghcr.io/codewithmunnax/querymind-frontend
     newName: querymind-frontend
     newTag: dev
 patches:

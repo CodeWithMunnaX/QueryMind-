@@ -83,6 +83,10 @@ jobs:
           for overlay in k8s/base k8s/overlays/local; do
             kubectl kustomize "$overlay" | kubeconform -strict -summary
           done
+          # The local overlay must use the locally built images, never the registry ones.
+          if kubectl kustomize k8s/overlays/local | grep -E 'image: ghcr.io/'; then
+            echo "local overlay still points at ghcr.io images" >&2; exit 1
+          fi
 
   terraform:
     name: Terraform fmt + validate
