@@ -19,8 +19,11 @@ RUN npm run build
 # Standalone output: only the traced server files, no full node_modules.
 FROM base AS runner
 WORKDIR /app
-# Alpine security fixes newer than the base image.
-RUN apk upgrade --no-cache
+# Alpine security fixes newer than the base image. The standalone server only
+# needs `node`, so drop npm/corepack (and their bundled, often-vulnerable deps).
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+              /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
 COPY --from=builder --chown=app:app /app/public ./public
