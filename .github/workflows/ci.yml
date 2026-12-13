@@ -84,6 +84,21 @@ jobs:
             kubectl kustomize "$overlay" | kubeconform -strict -summary
           done
 
+  terraform:
+    name: Terraform fmt + validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+
   k8s-e2e:
     name: Deploy to kind + smoke test
     needs: [backend, frontend, k8s-manifests]
@@ -99,6 +114,26 @@ jobs:
             --build-arg NEXT_PUBLIC_API_URL= \
             --build-arg API_PROXY_TARGET=http://querymind-backend:8000 \
             frontend
+
+      - name: Scan images for vulnerabilities
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0 (pinned by SHA after the March 2026 tag compromise)
+        with:
+          scan-type: image
+          image-ref: querymind-backend:dev
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+
+      - name: Scan frontend image
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0 (pinned by SHA after the March 2026 tag compromise)
+        with:
+          scan-type: image
+          image-ref: querymind-frontend:dev
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
 
       - name: Create kind cluster
         uses: helm/kind-action@v1
@@ -132,6 +167,12 @@ jobs:
           kubectl -n querymind port-forward svc/querymind-frontend 8080:80 >/tmp/pf.log 2>&1 &
           sleep 5
           ./scripts/smoke-test.sh http://localhost:8080
+
+      - name: Check metrics are exported
+        run: |
+          kubectl -n querymind port-forward deploy/querymind-backend 8001:8000 >/tmp/pf-api.log 2>&1 &
+          sleep 3
+          curl -fsS http://localhost:8001/metrics | grep -E '^querymind_(http_requests_total|sql_validations_total)'
 
       - name: Debug info on failure
         if: failure()

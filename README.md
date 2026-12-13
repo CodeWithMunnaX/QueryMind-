@@ -24,7 +24,9 @@ query is validated (read-only, schema-checked, row/time-capped) before it ever t
 - **Frontend:** Next.js 15 · TypeScript · Tailwind CSS · Recharts · TanStack Query
 - **Backend:** FastAPI · SQLAlchemy · Pandas · LangChain · OpenAI API · SQLGlot
 - **Database:** PostgreSQL (tested on [Neon](https://neon.tech))
-- **Infra:** Docker (multi-stage, non-root) · Kubernetes (Deployments, HPA, Ingress, NetworkPolicy, seed Job) · GitHub Actions (tests → kind e2e deploy → GHCR)
+- **Infra:** Docker (non-root) · Kubernetes (HPA, Ingress, NetworkPolicy, PDB, seed Job) · Terraform for AWS (VPC, EKS, ECR)
+- **Ops:** Prometheus metrics at `/metrics`, JSON logs with request IDs, Trivy image scans, Dependabot
+- **CI:** tests, Terraform validate, kind cluster deploy + smoke test on every PR, GHCR images on `main`
 
 ## Quick start
 
@@ -58,7 +60,7 @@ Open the app, click **Get started free**, register (any email + 8-char password)
 
 **Docker:** `cp .env.example .env` (fill in the values) then `docker compose up --build`.
 
-**Kubernetes:** see [`k8s/README.md`](k8s/README.md) — one `kubectl apply -k k8s/overlays/local` on kind/minikube, or `k8s/base` for EKS/GKE/AKS. CI deploys every PR to a kind cluster and smoke-tests it.
+**Kubernetes:** see [`k8s/README.md`](k8s/README.md) — one `kubectl apply -k k8s/overlays/local` on kind/minikube, or `k8s/base` for EKS/GKE/AKS. CI deploys every PR to a kind cluster and smoke-tests it. AWS infrastructure lives in [`infra/terraform`](infra/terraform/README.md).
 
 ## Environment variables
 
@@ -114,6 +116,17 @@ trains a small local text-to-SQL model from it (`dvc repro`). **Not used by the 
 - Multi-dataset support
 - Password reset / email verification
 - OAuth login (Google/GitHub)
+
+## Observability
+
+| Signal | Where |
+|---|---|
+| `querymind_http_requests_total`, `querymind_http_request_duration_seconds` | per route template, method, status |
+| `querymind_sql_validations_total{source,outcome}` | how often generated SQL is rejected |
+| `querymind_llm_call_duration_seconds{step}` | LLM latency for SQL generation and summaries |
+| Logs | one JSON object per line in production, each with `request_id` (also returned as `X-Request-ID`) |
+
+Pods carry `prometheus.io/scrape` annotations, so a standard Prometheus picks them up.
 
 ## License
 

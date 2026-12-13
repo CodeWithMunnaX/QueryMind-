@@ -12,6 +12,7 @@ langchain-openai>=0.2.14
 openai>=1.59
 sqlglot>=25.34
 python-dotenv>=1.0.1
+prometheus-client>=0.21
 bcrypt>=4.0
 pyjwt>=2.10
 email-validator>=2.2

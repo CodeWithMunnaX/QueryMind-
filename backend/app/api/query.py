@@ -9,6 +9,7 @@ from app.schemas.analytics import QueryRequest, QueryResult
 from app.services import sql_validator
 from app.services.auth_service import get_current_user
 from app.services.query_service import QueryExecutionError, execute_readonly_query
+from app.observability import record_validation
 
 router = APIRouter(prefix="/api", tags=["query"], dependencies=[Depends(get_current_user)])
 
@@ -16,6 +17,7 @@ router = APIRouter(prefix="/api", tags=["query"], dependencies=[Depends(get_curr
 @router.post("/query", response_model=QueryResult)
 def run_query(payload: QueryRequest, db: Session = Depends(get_db)) -> QueryResult:
     validation = sql_validator.validate_sql(payload.sql)
+    record_validation("query_api", validation.is_valid)
     if not validation.is_valid:
         raise HTTPException(status_code=400, detail="; ".join(validation.errors))
 

@@ -33,3 +33,9 @@ branch_structure.json
 temp_auto_push.bat
 temp_interactive_push.bat
 k8s/overlays/local/secrets.env
+
+# Terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate*
+infra/terraform/terraform.tfvars
+infra/terraform/.terraform.lock.hcl
