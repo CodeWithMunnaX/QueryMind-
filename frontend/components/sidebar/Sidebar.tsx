@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { LayoutDashboard, MessageSquare, History, Database, Settings, Sparkles, LogOut } from "lucide-react";
+import { LayoutDashboard, MessageSquare, History, Database, Settings, LogOut } from "lucide-react";
+import { LogoBadge, Wordmark } from "@/components/brand/Logo";
 
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
@@ -21,12 +22,10 @@ export function Sidebar() {
   const { user, logout } = useAuth();
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-card/40 backdrop-blur-sm md:flex">
+    <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-card/40 md:flex">
       <div className="flex h-14 items-center gap-2.5 border-b border-border px-5">
-        <div className="ring-glow flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[#4a3aa7] text-primary-foreground">
-          <Sparkles className="h-4 w-4" />
-        </div>
-        <span className="text-sm font-semibold tracking-tight text-gradient">QueryMind</span>
+        <LogoBadge size="md" />
+        <Wordmark />
       </div>
 
       <nav className="flex flex-1 flex-col gap-0.5 p-3">
@@ -55,7 +54,7 @@ export function Sidebar() {
       </nav>
 
       <div className="mx-3 mb-3 space-y-2">
-        <div className="rounded-xl border border-border bg-gradient-to-br from-accent/60 to-transparent p-3.5 text-xs text-muted-foreground">
+        <div className="rounded-xl border border-border bg-muted/50 p-3.5 text-xs text-muted-foreground">
           <p className="font-medium text-foreground">Superstore Sales</p>
           <p>Live PostgreSQL analytics</p>
         </div>

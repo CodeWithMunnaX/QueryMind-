@@ -4,7 +4,7 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "QueryMind — Chat with Your Data",
+  title: "QueryMind · Text-to-SQL for your sales data",
   description: "Ask natural-language questions about your sales data and get SQL-backed answers and charts.",
 };
 

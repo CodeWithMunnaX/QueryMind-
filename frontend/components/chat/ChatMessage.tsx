@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, Check, Copy, Download, MessageSquarePlus, RefreshCw, Sparkles, User } from "lucide-react";
+import { AlertTriangle, Check, Copy, Download, MessageSquarePlus, RefreshCw, User } from "lucide-react";
+import { LogoBadge } from "@/components/brand/Logo";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -47,7 +48,7 @@ export function ChatMessage({ turn, question, onRegenerate, onClarify, onFollowU
   if (turn.role === "user") {
     return (
       <div className="flex animate-fade-in justify-end gap-3">
-        <div className="max-w-xl rounded-2xl rounded-tr-sm bg-gradient-to-br from-primary to-primary/90 px-4 py-2.5 text-sm text-primary-foreground shadow-md shadow-primary/20">
+        <div className="max-w-xl rounded-2xl rounded-tr-sm bg-foreground px-4 py-2.5 text-sm text-background">
           {turn.content}
         </div>
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground ring-1 ring-border">
@@ -71,9 +72,7 @@ export function ChatMessage({ turn, question, onRegenerate, onClarify, onFollowU
 
   return (
     <div className="flex animate-fade-in gap-3">
-      <div className="ring-glow flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-[#4a3aa7] text-primary-foreground">
-        <Sparkles className="h-3.5 w-3.5" />
-      </div>
+      <LogoBadge size="sm" />
 
       <div
         className={cn(
@@ -189,7 +188,7 @@ export function ChatMessage({ turn, question, onRegenerate, onClarify, onFollowU
                   <button
                     key={s}
                     onClick={() => onFollowUp(s)}
-                    className="rounded-full border border-dashed border-border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                    className="rounded-full border border-dashed border-border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-primary"
                   >
                     {s}
                   </button>

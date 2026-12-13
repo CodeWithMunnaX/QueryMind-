@@ -39,13 +39,13 @@ export default function SettingsPage() {
             <p>
               QueryMind is connected to a single read-only analytics dataset (Superstore-style sales
               transactions). Every question is converted to SQL by an LLM, validated for safety and
-              schema correctness, and executed as a read-only, time-limited PostgreSQL query — the
+              schema correctness, and executed as a read-only, time-limited PostgreSQL query. The
               model can never modify data.
             </p>
             <p>
               Model, database, and app configuration are set via backend environment variables
               (<code className="rounded bg-muted px-1 py-0.5 text-xs">OPENAI_MODEL</code>,{" "}
-              <code className="rounded bg-muted px-1 py-0.5 text-xs">DATABASE_URL</code>) — see the
+              <code className="rounded bg-muted px-1 py-0.5 text-xs">DATABASE_URL</code>). See the
               project README.
             </p>
           </CardContent>
