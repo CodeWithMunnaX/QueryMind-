@@ -52,10 +52,11 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 @app.get("/api/health")
 def health() -> dict:
     db_ok = check_connection()
-    llm_configured = bool(settings.openai_api_key)
+    llm_configured = bool(settings.llm_api_key)
     status = "ok" if db_ok and llm_configured else "degraded"
     return {
         "status": status,
         "database": "connected" if db_ok else "unreachable",
         "llm": "configured" if llm_configured else "missing_api_key",
+        "llm_provider": settings.llm_provider,
     }

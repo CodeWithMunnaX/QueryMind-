@@ -14,7 +14,7 @@ def client() -> TestClient:
 
 @pytest.fixture(scope="session")
 def has_llm() -> bool:
-    return bool(get_settings().openai_api_key)
+    return bool(get_settings().llm_api_key)
 
 
 @pytest.fixture(scope="session")
