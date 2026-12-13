@@ -181,8 +181,8 @@ jobs:
       - name: Debug info on failure
         if: failure()
         run: |
-          kubectl -n querymind get all
-          kubectl -n querymind describe pods | tail -n 80
+          kubectl -n querymind get all || true
+          kubectl -n querymind describe pods | tail -n 80 || true
           kubectl -n querymind logs job/querymind-seed --tail=50 || true
           kubectl -n querymind logs deploy/querymind-backend --tail=50 || true
 
