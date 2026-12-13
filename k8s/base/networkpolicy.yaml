@@ -1,0 +1,17 @@
+# Only the frontend and the ingress controller may reach the API pods.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: querymind-backend
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: querymind, app.kubernetes.io/component: backend }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app.kubernetes.io/name: querymind, app.kubernetes.io/component: frontend }
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: ingress-nginx }
+      ports:
+        - { port: 8000 }

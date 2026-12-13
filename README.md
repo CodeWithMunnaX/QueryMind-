@@ -22,7 +22,7 @@ query is validated (read-only, schema-checked, row/time-capped) before it ever t
 - **Frontend:** Next.js 15 · TypeScript · Tailwind CSS · Recharts · TanStack Query
 - **Backend:** FastAPI · SQLAlchemy · Pandas · LangChain · OpenAI API · SQLGlot
 - **Database:** PostgreSQL (tested on [Neon](https://neon.tech))
-- **Infra:** Docker Compose
+- **Infra:** Docker (multi-stage, non-root) · Kubernetes (Deployments, HPA, Ingress, NetworkPolicy, seed Job) · GitHub Actions (tests → kind e2e deploy → GHCR)
 
 ## Quick start
 
@@ -55,6 +55,8 @@ npm run dev   # http://localhost:3000
 Open the app, click **Get started free**, register (any email + 8-char password), and you're in.
 
 **Docker:** `cp .env.example .env` (fill in the values) then `docker compose up --build`.
+
+**Kubernetes:** see [`k8s/README.md`](k8s/README.md) — one `kubectl apply -k k8s/overlays/local` on kind/minikube, or `k8s/base` for EKS/GKE/AKS. CI deploys every PR to a kind cluster and smoke-tests it.
 
 ## Environment variables
 

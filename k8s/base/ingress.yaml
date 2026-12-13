@@ -1,0 +1,20 @@
+# Single public host: /api/* goes straight to FastAPI, everything else to Next.js.
+# Change the host and add TLS (e.g. cert-manager) for a real deployment.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: querymind
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: querymind.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend: { service: { name: querymind-backend, port: { name: http } } }
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: querymind-frontend, port: { name: http } } }

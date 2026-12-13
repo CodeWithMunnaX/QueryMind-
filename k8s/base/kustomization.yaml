@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: querymind
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - seed-job.yaml
+  - backend.yaml
+  - frontend.yaml
+  - ingress.yaml
+  - networkpolicy.yaml
+images:
+  - name: querymind-backend
+    newName: ghcr.io/codewithmunnax/querymind-backend
+    newTag: latest
+  - name: querymind-frontend
+    newName: ghcr.io/codewithmunnax/querymind-frontend
+    newTag: latest
