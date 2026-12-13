@@ -2,7 +2,7 @@ fastapi>=0.115
 uvicorn[standard]>=0.34
 pydantic>=2.10
 pydantic-settings>=2.7
-sqlalchemy>=2.0.36
+sqlalchemy>=2.1.10
 psycopg2-binary>=2.9.10
 # SQLAlchemy 2.1+ maps postgresql:// to psycopg (v3) by default; 2.0 uses psycopg2. Ship both.
 psycopg[binary]>=3.2
