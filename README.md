@@ -7,6 +7,8 @@ Ask plain-English questions about a sales dataset and get a real answer: the exa
 it, the result data, and an auto-generated chart — computed live against PostgreSQL. Every AI-generated
 query is validated (read-only, schema-checked, row/time-capped) before it ever touches the database.
 
+![QueryMind landing page](docs/screenshots/landing.png)
+
 ## Features
 
 - **Landing page + email/password auth** — register/login gates the app; each user's history is isolated.
