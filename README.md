@@ -60,6 +60,13 @@ Open the app, click **Get started free**, register (any email + 8-char password)
 
 **Docker:** `cp .env.example .env` (fill in the values) then `docker compose up --build`.
 
+**Free hosting (Render + Vercel):**
+
+1. API + Postgres on Render: [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/CodeWithMunnaX/QueryMind-) (uses [`render.yaml`](render.yaml); enter your `OPENAI_API_KEY` when asked).
+2. Frontend on Vercel: import the repo, set **Root Directory** to `frontend`, and add the env var `API_PROXY_TARGET=https://<your-render-service>.onrender.com`. Vercel then proxies `/api/*` to Render, so there's no CORS to configure.
+
+Free-tier limits: the Render service sleeps after ~15 minutes idle (first request wakes it in about a minute) and a free Render Postgres expires after 30 days; use a free [Neon](https://neon.tech) database for `DATABASE_URL` if you want it to last.
+
 **Kubernetes:** see [`k8s/README.md`](k8s/README.md) — one `kubectl apply -k k8s/overlays/local` on kind/minikube, or `k8s/base` for EKS/GKE/AKS. CI deploys every PR to a kind cluster and smoke-tests it. AWS infrastructure lives in [`infra/terraform`](infra/terraform/README.md).
 
 ## Environment variables
